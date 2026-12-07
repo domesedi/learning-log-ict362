@@ -1,0 +1,13 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block content %}
+<h2>Add a New Entry</h2>
+
+<p>Topic: {{ topic.text }}</p>
+
+<form action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button name="submit">Add Entry</button>
+</form>
+{% endblock content %}

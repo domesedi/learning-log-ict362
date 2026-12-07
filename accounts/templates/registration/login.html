@@ -1,0 +1,31 @@
+{% extends 'learning_logs/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+
+<div class="card mb-3">
+    <div class="card-header">
+        Log In
+    </div>
+
+    <div class="card-body">
+
+        <form action="{% url 'accounts:login' %}" method="post">
+
+            {% csrf_token %}
+
+            {% bootstrap_form form %}
+
+            <input type="hidden" name="next"
+                   value="{% url 'learning_logs:index' %}">
+
+            <button class="btn btn-primary" name="submit">
+                Log In
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock content %}

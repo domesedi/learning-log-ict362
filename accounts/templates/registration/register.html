@@ -1,0 +1,28 @@
+{% extends 'learning_logs/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+
+<div class="card mb-3">
+    <div class="card-header">
+        Register
+    </div>
+
+    <div class="card-body">
+
+        <form action="{% url 'accounts:register' %}" method="post">
+
+            {% csrf_token %}
+
+            {% bootstrap_form form %}
+
+            <button class="btn btn-primary" name="submit">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock content %}

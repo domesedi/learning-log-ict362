@@ -1,5 +1,27 @@
 {% extends 'learning_logs/base.html' %}
 
 {% block content %}
-  <p>Learning Log helps you keep track of your learning, for any topic you're interested in.</p>
+
+<div class="p-3 mb-4 bg-light border rounded-3">
+
+    <div class="container-fluid py-3">
+
+        <h1 class="display-3">
+            Welcome to Learning Log
+        </h1>
+
+        <p class="lead">
+            Keep track of what you learn by organizing
+            your topics and recording your progress.
+        </p>
+
+        <a class="btn btn-primary btn-lg"
+           href="{% url 'learning_logs:topics' %}">
+            View Topics
+        </a>
+
+    </div>
+
+</div>
+
 {% endblock content %}

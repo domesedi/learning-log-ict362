@@ -1,5 +1,44 @@
+
 {% extends 'learning_logs/base.html' %}
 
 {% block content %}
-  <p>Topic: {{ topic.text }}</p>
+
+<h1>{{ topic.text }}</h1>
+
+<a class="btn btn-success mb-3"
+   href="{% url 'learning_logs:new_entry' topic.id %}">
+    Add New Entry
+</a>
+
+{% for entry in entries %}
+
+    <div class="card mb-3">
+
+        <div class="card-header">
+
+            {{ entry.date_added|date:'M d, Y H:i' }}
+
+        </div>
+
+        <div class="card-body">
+
+            <p class="card-text">
+                {{ entry.text|linebreaks }}
+            </p>
+
+            <a class="btn btn-outline-primary"
+               href="{% url 'learning_logs:edit_entry' entry.id %}">
+                Edit Entry
+            </a>
+
+        </div>
+
+    </div>
+
+{% empty %}
+
+    <p>No entries have been added yet.</p>
+
+{% endfor %}
+
 {% endblock content %}

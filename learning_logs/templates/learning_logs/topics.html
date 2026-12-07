@@ -1,13 +1,46 @@
+
 {% extends 'learning_logs/base.html' %}
 
 {% block content %}
-  <p>Topics</p>
 
-  <ul>
+<h1>Topics</h1>
+
+<div class="row">
+
     {% for topic in topics %}
-      <li>{{ topic.text }}</li>
+
+        <div class="col-md-6 col-lg-4 mb-3">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ topic.text }}
+                    </h5>
+
+                    <a class="btn btn-primary"
+                       href="{% url 'learning_logs:topic' topic.id %}">
+                        View Topic
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
     {% empty %}
-      <li>No topics have been added yet.</li>
+
+        <p>No topics have been added yet.</p>
+
     {% endfor %}
-  </ul>
+
+</div>
+
+<a class="btn btn-success"
+   href="{% url 'learning_logs:new_topic' %}">
+    Add New Topic
+</a>
+
 {% endblock content %}
